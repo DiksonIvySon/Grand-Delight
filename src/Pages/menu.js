@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Nav from '../Components/nav';
 import Header from '../Components/pageHeader';
 import Footer from '../Components/footer';
@@ -7,6 +8,7 @@ import SectionHeader from '../Components/SectionHeader';
 import OfferMenu from '../Components/OfferMenu';
 import { NavLink } from "react-router-dom";
 import usePageTitle from '../hooks/usePageTitle';
+import menuBg from '../images/luxury-food.avif';
 
 /* food images */
 import greekSalad from '../Components/assets/greekSalad.jpg';
@@ -244,7 +246,9 @@ function DrinksSection() {
 /* ── Main Menu page ──────────────────────────────────────── */
 
 function Menu() {
-  const [activeTab, setActiveTab] = useState('all');
+  const location = useLocation();
+  const initialTab = location.state?.tab || 'all';
+  const [activeTab, setActiveTab] = useState(initialTab);
   usePageTitle('Menu');
 
   const show = (id) => activeTab === 'all' || activeTab === id;
@@ -254,9 +258,11 @@ function Menu() {
       <nav className='nav'>
         <Nav />
       </nav>
-      <header className='header'>
-        <Header />
-      </header>
+      <Header
+        backgroundImage={menuBg}
+        title="Our Menu"
+        subtitle="Signature dishes, traditional flavours and extraordinary cuisine"
+      />
       <main>
         {/* What We Offer banner — always visible */}
         <OfferMenu offering_btn_visibility="offering-btn-hide" />
@@ -286,9 +292,7 @@ function Menu() {
           {show('drinks')      && <DrinksSection />}
         </div>
       </main>
-      <footer className='footer'>
-        <Footer />
-      </footer>
+      <Footer />
     </section>
   );
 }

@@ -511,46 +511,90 @@ img {
 }
 
 /* =========================================================
-   INNER PAGE HEADER BANNER
+   INNER PAGE HERO BANNER
    ========================================================= */
 
-.page-header {
-  background: linear-gradient(180deg,
-    var(--green) 0%,
-    var(--green) 78%,
-    white 78%,
-    white 100%);
-  margin-inline: 10px;
-  border-radius: var(--radius) var(--radius) 0 0;
-}
-
-.page-header-inner {
+.page-hero {
+  position: relative;
+  min-height: 340px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-left: var(--side-margin);
-  margin-right: var(--side-margin);
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.page-header-img {
-  width: 220px;
-  height: 260px;
-  flex-shrink: 0;
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.page-header-img img {
+.page-hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius);
-  margin-top: 12px;
-  box-shadow: var(--shadow);
+  object-position: center 40%;
+  display: block;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 46, 41, 0.90) 0%,
+    rgba(30, 46, 41, 0.65) 60%,
+    rgba(0, 0, 0, 0.40) 100%
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px var(--side-margin) 60px;
+}
+
+.page-hero-title {
+  font-size: 48px;
+  font-family: 'Times New Roman', Times, serif;
+  color: white;
+  margin: 12px 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.page-hero-subtitle {
+  font-size: 13pt;
+  color: rgba(255,255,255,0.78);
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+}
+
+.page-hero-wave {
+  position: relative;
+  z-index: 1;
+  line-height: 0;
+  margin-top: -2px;
+}
+
+.page-hero-wave svg {
+  width: 100%;
+  height: 50px;
+  display: block;
 }
 
 @media screen and (max-width: 600px) {
-  .page-header-img {
-    width: 140px;
-    height: 170px;
+  .page-hero {
+    min-height: 220px;
+  }
+  .page-hero-title {
+    font-size: 32px;
+  }
+  .page-hero-subtitle {
+    font-size: 11pt;
   }
 }
 
@@ -558,29 +602,30 @@ img {
    FOOTER
    ========================================================= */
 
-.footer {
-  padding: 40px 30px 20px;
+.site-footer {
+  background-color: var(--green);
+  padding: 56px var(--side-margin) 24px;
 }
 
-.footer .footer-logo {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 16px;
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
 }
 
-.inFooter-container {
+.footer-brand {
   display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  padding: 16px 0;
-  justify-content: space-around;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .footer-img {
-  width: 200px;
-  height: 180px;
+  width: 180px;
+  height: 160px;
   border-radius: var(--radius);
   overflow: hidden;
+  border: 2px solid rgba(222,184,135,0.3);
 }
 
 .footer-img img {
@@ -589,48 +634,85 @@ img {
   object-fit: cover;
 }
 
-.footer div h4 {
-  margin-top: 0;
+.footer-col h4 {
   color: var(--gold);
-  font-size: 11pt;
-  letter-spacing: 0.08em;
+  font-size: 9pt;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(222,184,135,0.25);
 }
 
-.footer div ul {
-  margin: 0;
-  padding: 0;
+.footer-hours {
+  margin-top: 20px;
 }
 
-.footer div ul li {
+.footer-col ul {
   list-style: none;
-  margin-bottom: 6px;
+  padding: 0;
+  margin: 0;
 }
 
-.footer div ul li a,
-.footer div ul li span {
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a,
+.footer-col ul li span {
+  color: rgba(237,239,238,0.75);
   text-decoration: none;
-  color: var(--green-light);
   font-size: 10.5pt;
   transition: color var(--transition);
+  line-height: 1.5;
 }
 
-.footer div ul li a:hover {
+.footer-col ul li a:hover {
   color: var(--gold);
 }
 
-.footer hr {
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+.footer-hr {
   border: none;
-  margin: 24px 0 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(222,184,135,0.4), transparent);
+  margin: 0 0 16px;
 }
 
-.footer > div:last-child p {
+.footer-bottom {
   text-align: center;
-  color: var(--green-light);
+}
+
+.footer-bottom p {
+  color: rgba(237,239,238,0.5);
   font-size: 9.5pt;
   margin: 0;
+}
+
+@media screen and (max-width: 900px) {
+  .site-footer {
+    padding: 40px var(--main-side-margin) 24px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* =========================================================
@@ -1039,82 +1121,130 @@ img {
    ========================================================= */
 
 .testimonials {
-  margin-left: var(--main-side-margin);
-  margin-right: var(--main-side-margin);
-  padding: 40px 0;
+  padding: 72px 0 56px;
+  background: linear-gradient(180deg, #fafafa 0%, white 100%);
 }
 
-.testimonials h1 {
-  display: flex;
-  justify-content: center;
-  font-size: 20pt;
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.testimonials-label {
+  font-size: 9.5pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.testimonials-title {
+  font-size: 32px;
   font-family: 'Times New Roman', Times, serif;
-  background-color: transparent;
-  margin-bottom: 32px;
+  color: var(--green);
+  margin: 0;
 }
 
-.testimonials > div {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
 .review-card {
-  flex: 1;
-  min-width: 200px;
-  max-width: 280px;
   background-color: white;
   border: 1px solid var(--gray-border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 28px 24px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.review-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  font-size: 100px;
+  font-family: Georgia, serif;
+  color: var(--gold);
+  opacity: 0.12;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .review-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
 }
 
-.rating {
+.rating-stars {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
+  gap: 3px;
 }
 
-.rating-stars .icon {
-  color: var(--gold);
-  font-size: 14px;
-  margin-right: 2px;
+.star-icon {
+  font-size: 13px;
+}
+
+.review-text {
+  font-size: 10.5pt;
+  color: #555;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+  font-style: italic;
 }
 
 .reviewer-profile {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-border);
 }
 
-.reviewer-profile img {
-  width: 48px;
-  height: 48px;
+.reviewer-avatar {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
 }
 
 .reviewer-name {
   margin: 0;
   font-size: 11pt;
   font-weight: 700;
+  color: var(--green);
 }
 
-.review-text {
-  font-size: 10pt;
-  color: #555;
-  line-height: 1.5;
-  margin: 0;
+@media screen and (max-width: 1000px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials {
+    padding: 48px 0 40px;
+  }
 }
 
 /* =========================================================
@@ -1628,4 +1758,126 @@ img {
   .successfulRes-info ul li strong {
     min-width: unset;
   }
+}
+
+/* =========================================================
+   OFFER MENU — CLICKABLE CARDS
+   ========================================================= */
+
+.offering-card {
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.offering-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.offering-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.offering-img-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  flex: 1;
+  min-height: 180px;
+}
+
+.offering-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.offering-card:hover .offering-img-wrap img {
+  transform: scale(1.07);
+}
+
+.offering-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 46, 41, 0.60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.offering-card:hover .offering-img-overlay {
+  opacity: 1;
+}
+
+.offering-img-overlay span {
+  color: var(--gold);
+  font-size: 13pt;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--gold);
+  padding: 6px 20px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   GLOBAL LUXURY TYPOGRAPHY POLISH
+   ========================================================= */
+
+/* Section intro text on home page */
+.intro-about p {
+  font-size: 13pt;
+  line-height: 1.8;
+  color: #444;
+}
+
+/* SectionHeader text */
+.sectionHeader p {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #222;
+}
+
+/* Page heading titles */
+.header-heading {
+  text-align: center;
+  padding: 32px 0 8px;
+}
+
+.header-heading h1 {
+  font-size: 56px;
+  color: var(--green);
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+  letter-spacing: 0.03em;
+}
+
+/* Menu section headings */
+.menu h2 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 22px;
+  color: var(--green);
+  letter-spacing: 0.04em;
+}
+
+/* Specials title */
+.main-tittle h1 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 24pt;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+
+/* Body sticky nav background always white with shadow */
+.body > .nav {
+  background-color: white;
+  box-shadow: 0 1px 0 var(--gray-border);
 }

@@ -5,6 +5,7 @@ import Header from '../Components/pageHeader';
 import Footer from '../Components/footer';
 import SectionHeader from '../Components/SectionHeader';
 import usePageTitle from '../hooks/usePageTitle';
+import drinksBg from '../images/luxury-drinks.avif';
 
 import drinksMenu1 from '../images/drinksMenu1.jpg';
 import drinksMenu2 from '../images/drinksMenu2.jpg';
@@ -19,9 +20,11 @@ function DrinksPage() {
       <nav className='nav'>
         <Nav />
       </nav>
-      <header className='header'>
-        <Header />
-      </header>
+      <Header
+        backgroundImage={drinksBg}
+        title="Drinks Menu"
+        subtitle="Finest wines, spirits and cocktails curated by our sommelier"
+      />
       <main className='main'>
         <SectionHeader SectionHeader_text="Drinks Menu" />
         <div className='drinksPage-container section-margin'>
@@ -34,9 +37,7 @@ function DrinksPage() {
           </div>
         </div>
       </main>
-      <footer className='footer'>
-        <Footer />
-      </footer>
+      <Footer />
     </section>
   );
 }

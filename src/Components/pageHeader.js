@@ -1,19 +1,26 @@
 import React from "react";
 import Logo from "./Logo";
-import restaurantFood from './assets/restaurantFood.jpg';
 
 /**
- * Compact banner header used on all inner pages (Menu, About, Booking, etc.)
- * The home page uses homeHeader.js (full hero) instead.
+ * Inner-page hero banner.
+ * Each page passes its own background image and subtitle.
  */
-function PageHeader() {
+function PageHeader({ backgroundImage, title, subtitle }) {
   return (
-    <header className="page-header">
-      <div className="page-header-inner">
+    <header className="page-hero">
+      <div className="page-hero-bg">
+        <img src={backgroundImage} alt="" aria-hidden="true" />
+        <div className="page-hero-overlay" />
+      </div>
+      <div className="page-hero-content">
         <Logo />
-        <div className="page-header-img">
-          <img src={restaurantFood} alt="Grand Delight restaurant" loading="lazy" />
-        </div>
+        {title && <h1 className="page-hero-title">{title}</h1>}
+        {subtitle && <p className="page-hero-subtitle">{subtitle}</p>}
+      </div>
+      <div className="page-hero-wave">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,25 C480,55 960,0 1440,25 L1440,50 L0,50 Z" fill="white" />
+        </svg>
       </div>
     </header>
   );

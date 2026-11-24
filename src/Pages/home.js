@@ -18,9 +18,7 @@ function Home() {
       <main className='main'>
         <Main />
       </main>
-      <footer className='footer'>
-        <Footer />
-      </footer>
+      <Footer />
     </section>
   );
 }

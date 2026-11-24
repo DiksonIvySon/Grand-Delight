@@ -1,5 +1,6 @@
 import React from 'react';
 import './About.css'
+import aboutBg from '../images/openSpace.jpg';
 
 import { NavLink } from "react-router-dom";
 
@@ -21,9 +22,11 @@ function About() {
             <nav className='nav'>
                 <Nav />
             </nav>
-            <header className='header'>
-                <Header />
-            </header>
+            <Header
+              backgroundImage={aboutBg}
+              title="Our Story"
+              subtitle="Fine dining on the 7th floor of The Leonardo, Sandton"
+            />
             <main className='aboutPage section-margin'>
                 <div>
                     <div className="header-heading">
@@ -145,9 +148,7 @@ function About() {
                     </p>
                 </div>
             </main>
-            <footer className='footer'>
-                <Footer />
-            </footer>
+            <Footer />
         </section>
     );
 }

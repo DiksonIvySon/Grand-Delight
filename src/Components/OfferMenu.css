@@ -68,7 +68,7 @@
     border-radius: 10px;
 }
 
-/* Food images in the offering cards */
+/* Food images are now handled via .offering-img-wrap in App.css */
 .offerMenu .offering img {
     width: 100%;
     flex: 1;

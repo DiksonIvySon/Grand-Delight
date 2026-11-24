@@ -6,6 +6,7 @@ import SignupPopup from "../Components/signupPopup";
 import { useState } from "react";
 import successfulPhoto from "../Components/assets/success.gif";
 import usePageTitle from "../hooks/usePageTitle";
+import bookingBg from "../images/restaurant2.jpg";
 
 /* ── Helpers ─────────────────────────────────────────────── */
 
@@ -330,22 +331,22 @@ export function LoginForm() {
 function BookingPage() {
   usePageTitle('Reservation');
   return (
-    <section>
+    <section className='body'>
       <nav className='nav'>
         <Nav />
       </nav>
-      <header className='header'>
-        <Header />
-      </header>
+      <Header
+        backgroundImage={bookingBg}
+        title="Make a Reservation"
+        subtitle="Reserve your table at The Leonardo, Sandton"
+      />
       <main className='main-booking section-margin'>
         <div className="header-heading">
           <h1>Reservation</h1>
         </div>
         <Reservation />
       </main>
-      <footer className='footer'>
-        <Footer />
-      </footer>
+      <Footer />
     </section>
   );
 }

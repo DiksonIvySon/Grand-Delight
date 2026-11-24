@@ -27,9 +27,7 @@ function NotFound() {
           </div>
         </div>
       </main>
-      <footer className='footer'>
-        <Footer />
-      </footer>
+      <Footer />
     </section>
   );
 }
